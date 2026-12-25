@@ -5,62 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GymLog">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eceef1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161b" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
 <title>GymLog</title>
 <style>
-:root { --bg:#f2f2f7; --card:#fff; --text:#111; --sub:#6b6b70; --line:#e3e3e8; --accent:#0a66d8; --danger:#c62828; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#000; --card:#1c1c1e; --text:#f2f2f7; --sub:#98989f; --line:#38383a; --accent:#4c9dff; --danger:#ff6b6b; }
+:root {
+  --bg:#eceef1; --card:#fff; --field:#f1f3f6; --text:#17202a; --sub:#5f6b78; --line:#dde1e7;
+  --blue:#1f5fd1; --link:#1f5fd1; --red:#cf362c; --yellow:#f2b705; --green:#1c7f50; --steel:#8a949f; --hero:#1b222b;
+  --num:"DIN Alternate","Bahnschrift","Roboto Condensed",-apple-system,system-ui,sans-serif;
 }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font:17px -apple-system,system-ui,sans-serif;
-  padding:env(safe-area-inset-top) 0 calc(150px + env(safe-area-inset-bottom)); }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12161b; --card:#1d232b; --field:#2a323c; --text:#f1f3f5; --sub:#9aa6b2; --line:#303945;
+    --link:#7aa7ff; --red:#ff6f63; --hero:#232b35; }
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.45 -apple-system,system-ui,"PingFang TC",sans-serif;
+  padding:env(safe-area-inset-top) 0 calc(170px + env(safe-area-inset-bottom)); }
 main { max-width:560px; margin:0 auto; padding:0 16px; }
-h1 { font-size:30px; margin:16px 0 12px; }
-h2 { font-size:15px; color:var(--sub); margin:20px 4px 6px; }
-.card { background:var(--card); border-radius:12px; padding:4px 14px; }
-.row { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:48px; border-bottom:1px solid var(--line); }
-.row:last-child { border-bottom:0; }
-input, select { font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
-input[type=text] { width:120px; text-align:right; }
-select { max-width:70%; }
-button { font:inherit; border:0; border-radius:10px; padding:8px 12px; background:var(--bg); color:var(--accent); }
-button.primary { width:100%; margin-top:12px; padding:14px; background:var(--accent); color:#fff; font-weight:600; }
-button.danger { color:var(--danger); }
-button:disabled { opacity:.4; }
+h1 { font-size:32px; line-height:1.2; margin:20px 0 2px; font-weight:800; }
+h2 { font-size:17px; margin:26px 4px 8px; }
+.date { margin:0 0 14px; color:var(--sub); font-size:15px; }
 .sub { color:var(--sub); font-size:14px; }
-#bottom { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
-#timer { display:none; align-items:center; gap:10px; padding:10px 16px; border-bottom:1px solid var(--line); }
-#timer.on { display:flex; }
-#timer.done { background:var(--accent); color:#fff; }
-#clock { flex:1; font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
-nav { display:flex; }
-nav button { flex:1; background:none; color:var(--sub); border-radius:0; padding:14px 0; }
-nav button.on { color:var(--accent); font-weight:700; }
-.seg { display:flex; gap:4px; flex-wrap:wrap; margin:10px 0; }
-.seg button { flex:1; background:var(--card); color:var(--text); font-size:14px; }
-.seg button.on { background:var(--accent); color:#fff; }
-details { border-bottom:1px solid var(--line); padding:10px 0; }
-details:last-child { border-bottom:0; }
+.card { background:var(--card); border-radius:18px; padding:4px 16px; }
+.row { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:52px; border-bottom:1px solid var(--line); }
+.row:last-child { border-bottom:0; }
+input, select, button { font:inherit; touch-action:manipulation; }
+input, select { color:var(--text); background:var(--field); border:0; border-radius:12px; }
+select { -webkit-appearance:none; appearance:none; padding:12px 40px 12px 14px; font-weight:700;
+  background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%; background-size:6px 6px; background-repeat:no-repeat; }
+button { border:0; border-radius:12px; padding:9px 14px; background:var(--field); color:var(--link); font-weight:600; cursor:pointer; }
+button:active { filter:brightness(.9); }
+:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+button.primary { width:100%; margin-top:16px; padding:17px; border-radius:16px; background:var(--blue); color:#fff; font-size:19px; font-weight:700; }
+button.quiet { width:100%; margin-top:28px; padding:14px; background:transparent; color:var(--text); border:2px solid var(--line); }
+button.danger { color:var(--red); }
+button:disabled { opacity:.35; }
+
+.pick { display:flex; gap:8px; margin:14px 0 10px; }
+.pick select { flex:1; min-width:0; font-size:21px; background-color:var(--card); }
+.pick button { background:var(--card); white-space:nowrap; }
+.rack { background:var(--hero); color:#fff; border-radius:18px; padding:14px 12px 10px; text-align:center; }
+.rack p { margin:6px 0 0; font-size:14px; color:#c5ced8; }
+.dials { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.dial { background:var(--card); border-radius:18px; padding:10px; text-align:center; }
+.dial label { display:block; color:var(--sub); font-size:14px; }
+.dial input { width:100%; background:transparent; text-align:center; font:700 52px/1.15 var(--num); padding:0; }
+.steps { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.steps button { font:700 20px var(--num); color:var(--text); padding:10px 0; }
+.rest { display:flex; gap:6px; margin-top:8px; }
+.rest button { flex:1; padding:9px 0; background:var(--card); color:var(--sub); font-family:var(--num); }
+.rest button.on { background:var(--text); color:var(--bg); }
+
+.set { display:flex; align-items:center; gap:12px; min-height:54px; border-bottom:1px solid var(--line); }
+.set:last-child { border-bottom:0; }
+.set .n { width:28px; height:28px; border-radius:50%; border:4px solid var(--blue); display:grid; place-items:center; font:700 13px var(--num); flex:none; }
+.set .v { flex:1; font:700 23px var(--num); }
+.set button { background:transparent; padding:8px 4px 8px 12px; }
+
+.week { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:16px; text-align:center; font-size:13px; color:var(--sub); }
+.week i { display:block; aspect-ratio:1; border-radius:50%; background:var(--card); margin-bottom:4px; border:2px solid var(--line); }
+.week i.done { border:9px solid var(--green); }
+.week i.today { outline:2px solid var(--text); outline-offset:2px; }
+.big { font:700 44px/1.1 var(--num); }
+
+details { background:var(--card); border-radius:18px; padding:14px 16px; margin-top:10px; }
+summary { list-style:none; cursor:pointer; }
+summary::-webkit-details-marker { display:none; }
+.when { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-weight:700; }
+.when b { font:700 22px var(--num); white-space:nowrap; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.chips span { background:var(--field); border-radius:999px; padding:3px 11px; font-size:14px; }
+details .danger { margin-top:12px; }
+
+#statEx { width:100%; margin-top:12px; font-size:21px; background-color:var(--card); }
+.seg { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:10px 0; }
+.seg button { background:var(--card); color:var(--sub); font-size:14px; padding:10px 2px; }
+.seg button.on { background:var(--text); color:var(--bg); }
+.plot { padding:12px 8px; }
 svg { width:100%; height:auto; display:block; }
+.empty { text-align:center; padding:40px 12px; color:var(--sub); }
+
+#bottom { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+#timer { display:none; position:relative; align-items:center; gap:10px; padding:14px 16px 10px; background:var(--hero); color:#fff; }
+#timer.on { display:flex; }
+#timer.done { background:var(--green); }
+#timer button { background:rgba(255,255,255,.16); color:#fff; }
+#meter { position:absolute; left:0; top:0; height:5px; background:var(--yellow); }
+#clock { flex:1; font:700 40px/1.1 var(--num); font-variant-numeric:tabular-nums; }
+nav { display:flex; max-width:560px; margin:0 auto; }
+nav button { flex:1; background:none; color:var(--sub); border-radius:0; padding:8px 0 6px; font-size:12px; }
+nav button.on { color:var(--link); }
+nav svg { width:26px; height:26px; margin:0 auto 2px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+@media (prefers-reduced-motion: no-preference) { #meter { transition:width .25s linear; } }
 </style>
 </head>
 <body>
 <main id="view"></main>
 <div id="bottom">
   <div id="timer">
+    <span id="meter"></span>
     <span id="clock"></span>
     <button data-act="addTime">+30 秒</button>
     <button data-act="stopTimer" id="skip">跳過</button>
   </div>
   <nav>
-    <button data-tab="train">訓練</button>
-    <button data-tab="history">歷史</button>
-    <button data-tab="stats">圖表</button>
-    <button data-tab="backup">備份</button>
+    <button data-tab="train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6v12M6 12h12M18 6v12M21 9v6"/></svg>訓練</button>
+    <button data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>歷史</button>
+    <button data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 3 3 5-6"/></svg>圖表</button>
+    <button data-tab="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg>備份</button>
   </nav>
 </div>
 <input type="file" id="file" accept=".json,application/json" hidden>
@@ -111,36 +166,96 @@ function render() {
   $('#view').innerHTML = ({ train, history: historyPage, stats, backup })[tab]();
 }
 
+// ---- 槓鈴示意圖 ----
+const BARBELL = ['臥推','深蹲','硬舉','肩推','槓鈴划船'];
+const PLATES = [ // 重量, 高, 寬, 顏色（比賽槓片配色）
+  [25,78,13,'#d8392f'], [20,78,12,'#2f6fe0'], [15,68,11,'#f2b705'], [10,58,10,'#23995f'],
+  [5,44,8,'#f4f6f8'], [2.5,34,6,'#e0564c'], [1.25,28,5,'#aab4bf']];
+
+function loadPlates(total) {
+  let side = (total - 20) / 2;
+  const list = [];
+  for (const p of PLATES) while (side >= p[0] - 1e-9 && list.length < 10) { list.push(p); side -= p[0]; }
+  return { list, rest: side };
+}
+
+function barbell(total) {
+  const { list, rest } = Number.isFinite(total) && total >= 20 ? loadPlates(total) : { list: [], rest: 0 };
+  let x = 0;
+  const plates = list.map(([, h, w, c]) => {
+    const left = 94 - x - w, right = 226 + x;
+    x += w + 1.5;
+    return [left, right].map(px => `<rect x="${px}" y="${45 - h / 2}" width="${w}" height="${h}" rx="2.5" fill="${c}"/>`).join('');
+  }).join('');
+  let text = list.length ? `每邊 ${list.map(p => p[0]).join(' + ')}` : '空槓';
+  if (!Number.isFinite(total)) text = '輸入重量，看每邊要掛幾片';
+  else if (total < 20) text = '比 20 kg 空槓輕';
+  else if (rest > 1e-9) text += `（每邊還差 ${fmt(rest * 100) / 100} kg 配不出來）`;
+  return `<svg viewBox="0 0 320 90" aria-hidden="true">
+    <rect x="8" y="42" width="304" height="6" rx="3" fill="#8d97a3"/>
+    <rect x="96" y="36" width="6" height="18" rx="2" fill="#c3cad2"/><rect x="218" y="36" width="6" height="18" rx="2" fill="#c3cad2"/>
+    ${plates}</svg><p>${text}${Number.isFinite(total) && total >= 20 ? '，槓重 20 kg' : ''}</p>`;
+}
+
+const today = () => new Date().toLocaleDateString('zh-TW', { month:'long', day:'numeric', weekday:'long' });
+
+function week() {
+  const monday = new Date();
+  monday.setHours(12, 0, 0, 0);
+  monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+  const trained = new Set(data.sessions.map(s => new Date(s.start).toDateString()));
+  let count = 0;
+  const dots = [...'一二三四五六日'].map((label, i) => {
+    const d = new Date(monday);
+    d.setDate(d.getDate() + i);
+    const done = trained.has(d.toDateString());
+    if (done) count++;
+    return `<div><i class="${done ? 'done' : ''} ${d.toDateString() === new Date().toDateString() ? 'today' : ''}"></i>${label}</div>`;
+  }).join('');
+  return `<div class="card" style="padding:16px"><div>本週練了</div><div><span class="big">${count}</span> 天</div><div class="week">${dots}</div></div>`;
+}
+
 function setRows(sets, removable) {
-  return sets.map((s, i) => `<div class="row"><span>第 ${i + 1} 組</span><span>${fmt(s.w)} kg × ${s.r}
-    ${removable ? `<button class="danger" data-act="delSet" data-id="${esc(s.id)}" aria-label="刪除這組">✕</button>` : ''}</span></div>`).join('');
+  return sets.map((s, i) => `<div class="set"><span class="n">${i + 1}</span><span class="v">${fmt(s.w)} kg × ${s.r}</span>
+    ${removable ? `<button class="danger" data-act="delSet" data-id="${esc(s.id)}" aria-label="刪除第 ${i + 1} 組">刪除</button>` : ''}</div>`).join('');
 }
 
 function train() {
-  if (!data.active) return `<h1>訓練</h1><p class="sub">還沒開始訓練</p><button class="primary" data-act="start">開始訓練</button>`;
-  const done = [...groups(data.active.sets)].map(([name, sets]) =>
-    `<h2>${esc(name)}</h2><div class="card">${setRows(sets, true)}</div>`).join('');
-  return `<h1>訓練</h1>
-  <div class="card">
-    <div class="row"><span>動作</span><select id="ex"><option value="">請選擇</option>
-      ${data.exercises.map(n => `<option ${n === form.ex ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
-    <div class="row"><span></span><button data-act="newEx">＋ 自訂動作</button></div>
-    <label class="row"><span>重量 (kg)</span><input type="text" id="w" inputmode="decimal" placeholder="0" value="${esc(form.w)}"></label>
-    <label class="row"><span>次數</span><input type="text" id="r" inputmode="numeric" placeholder="0" value="${esc(form.r)}"></label>
-    <div class="row"><span>組間休息</span><select id="rest">
-      ${[60,90,120,180,300].map(n => `<option value="${n}" ${n === data.rest ? 'selected' : ''}>${n} 秒</option>`).join('')}</select></div>
-  </div>
+  if (!data.active) {
+    const last = [...data.sessions].sort((a, b) => b.start - a.start)[0];
+    return `<h1>訓練</h1><p class="date">${today()}</p>${week()}
+      ${last ? `<h2>上次訓練</h2><div class="card" style="padding:14px 16px"><div class="when"><span>${esc(day(last.start))}</span><b>${fmt(volume(last.sets))} kg</b></div>
+        <div class="chips">${[...groups(last.sets).keys()].map(n => `<span>${esc(n)}</span>`).join('')}</div></div>` : ''}
+      <button class="primary" data-act="start">開始訓練</button>`;
+  }
+  const sets = data.active.sets;
+  const done = [...groups(sets)].map(([name, list]) =>
+    `<h2>${esc(name)}</h2><div class="card">${setRows(list, true)}</div>`).join('');
+  const dial = (id, label, mode, step) => `<div class="dial"><label for="${id}">${label}</label>
+    <input type="text" id="${id}" inputmode="${mode}" placeholder="0" value="${esc(form[id])}">
+    <div class="steps"><button data-act="step" data-id="${id}:-${step}" aria-label="${label}減 ${step}">−${step}</button>
+    <button data-act="step" data-id="${id}:${step}" aria-label="${label}加 ${step}">+${step}</button></div></div>`;
+  return `<h1>訓練中</h1><p class="date">已完成 ${sets.length} 組，總量 ${fmt(volume(sets))} kg</p>
+  <div class="pick"><select id="ex" aria-label="動作"><option value="">選擇動作</option>
+      ${data.exercises.map(n => `<option ${n === form.ex ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    <button data-act="newEx">＋ 自訂動作</button></div>
+  ${BARBELL.includes(form.ex) || form.ex.includes('槓鈴') ? `<div class="rack" id="bar">${barbell(num(form.w))}</div>` : ''}
+  <div class="dials">${dial('w', '重量 (kg)', 'decimal', 2.5)}${dial('r', '次數', 'numeric', 1)}</div>
+  <h2>組間休息（秒）</h2>
+  <div class="rest" style="margin-top:0">${[60,90,120,180,300].map(n => `<button data-act="rest" data-id="${n}" class="${n === data.rest ? 'on' : ''}" aria-pressed="${n === data.rest}">${n}</button>`).join('')}</div>
   <button class="primary" data-act="addSet" id="add" ${canAdd() ? '' : 'disabled'}>完成這組</button>
   ${done}
-  <button class="primary" data-act="finish">結束訓練</button>`;
+  <button class="quiet" data-act="finish">結束訓練</button>`;
 }
 
 function historyPage() {
-  if (!data.sessions.length) return `<h1>歷史</h1><p class="sub">尚無紀錄</p>`;
-  return `<h1>歷史</h1><div class="card">` + [...data.sessions].sort((a, b) => b.start - a.start).map(s => `
-    <details><summary>${esc(day(s.start))}<div class="sub">${esc([...groups(s.sets).keys()].join('、'))}<br>${s.sets.length} 組，總量 ${fmt(volume(s.sets))} kg</div></summary>
+  if (!data.sessions.length) return `<h1>歷史</h1><div class="card empty">結束第一次訓練後，紀錄會出現在這裡。</div>`;
+  return `<h1>歷史</h1><p class="date">共 ${data.sessions.length} 次訓練</p>` + [...data.sessions].sort((a, b) => b.start - a.start).map(s => `
+    <details><summary><div class="when"><span>${esc(day(s.start))}</span><b>${fmt(volume(s.sets))} kg</b></div>
+      <div class="sub">${s.sets.length} 組</div>
+      <div class="chips">${[...groups(s.sets).keys()].map(n => `<span>${esc(n)}</span>`).join('')}</div></summary>
     ${[...groups(s.sets)].map(([n, sets]) => `<h2>${esc(n)}</h2>${setRows(sets, false)}`).join('')}
-    <button class="danger" data-act="delSession" data-id="${esc(s.id)}">刪除這次訓練</button></details>`).join('') + `</div>`;
+    <button class="danger" data-act="delSession" data-id="${esc(s.id)}">刪除這次訓練</button></details>`).join('');
 }
 
 const METRICS = {
@@ -153,7 +268,7 @@ const METRICS = {
 function stats() {
   const sets = allSets();
   const names = [...new Set(sets.map(s => s.ex))];
-  if (!names.length) return `<h1>圖表</h1><p class="sub">完成第一組後就會有圖表</p>`;
+  if (!names.length) return `<h1>圖表</h1><div class="card empty">完成第一組後，這裡會畫出你的進步曲線。</div>`;
   if (!names.includes(stat.ex)) stat.ex = names[0];
   const [label, calc, unit] = METRICS[stat.metric];
   const byDay = new Map();
@@ -163,10 +278,10 @@ function stats() {
   });
   const pts = [...byDay].map(([t, list]) => ({ t, v: calc(list) }));
   return `<h1>圖表</h1>
-    <select id="statEx">${names.map(n => `<option ${n === stat.ex ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+    <select id="statEx" aria-label="動作">${names.map(n => `<option ${n === stat.ex ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
     <div class="seg">${Object.entries(METRICS).map(([k, m]) => `<button data-act="metric" data-id="${k}" class="${k === stat.metric ? 'on' : ''}">${m[0]}</button>`).join('')}</div>
-    <div class="card">${chart(pts, label)}</div>
-    <h2>個人紀錄</h2><div class="card"><div class="row"><span>${label}</span><strong>${fmt(Math.max(...pts.map(p => p.v)))} ${unit}</strong></div></div>`;
+    <div class="card" style="padding:16px"><div class="sub">個人紀錄（${label}）</div><div><span class="big">${fmt(Math.max(...pts.map(p => p.v)))} ${unit}</span></div></div>
+    <h2>趨勢</h2><div class="card plot">${chart(pts, label)}</div>`;
 }
 
 function chart(pts, label) {
@@ -185,13 +300,12 @@ function chart(pts, label) {
     : `<text x="${L}" y="${H - 6}" font-size="11" fill="var(--sub)">${md(t0)}</text>
        <text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="11" fill="var(--sub)">${md(t1)}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}趨勢圖">${axis}${dates}
-    <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts.map(p => `${x(p.t)},${y(p.v)}`).join(' ')}"/>
-    ${pts.map(p => `<circle cx="${x(p.t)}" cy="${y(p.v)}" r="3.5" fill="var(--accent)"/>`).join('')}</svg>`;
+    <polyline fill="none" stroke="var(--link)" stroke-width="3" stroke-linejoin="round" points="${pts.map(p => `${x(p.t)},${y(p.v)}`).join(' ')}"/>
+    ${pts.map(p => `<circle cx="${x(p.t)}" cy="${y(p.v)}" r="4.5" fill="var(--card)" stroke="var(--link)" stroke-width="2.5"/>`).join('')}</svg>`;
 }
 
 function backup() {
-  return `<h1>備份</h1><p class="sub">資料只存在這支手機的瀏覽器裡。建議每隔一兩週匯出一次，存到「檔案」或雲端硬碟。</p>
-    <p class="sub">目前有 ${data.sessions.length} 次訓練紀錄。</p>
+  return `<h1>備份</h1><p class="date">目前有 ${data.sessions.length} 次訓練紀錄</p><div class="card" style="padding:14px 16px">資料只存在這支手機裡。建議每隔一兩週匯出一次，存到「檔案」或雲端硬碟。</div>
     <button class="primary" data-act="export">匯出備份</button>
     <button class="primary" data-act="import">匯入備份</button>`;
 }
@@ -222,13 +336,14 @@ function beep() {
     o.start(audio.currentTime + d); o.stop(audio.currentTime + d + .18);
   });
 }
-function startTimer(sec) { data.restEnd = Date.now() + sec * 1000; beeped = false; save(); keepAwake(true); tick(); }
+function startTimer(sec) { data.restTotal = sec; data.restEnd = Date.now() + sec * 1000; beeped = false; save(); keepAwake(true); tick(); }
 function stopTimer() { data.restEnd = null; save(); keepAwake(false); tick(); }
 function tick() {
   const box = $('#timer');
   if (!data.restEnd) { box.className = ''; return; }
   const left = Math.max(0, Math.ceil((data.restEnd - Date.now()) / 1000));
   box.className = left ? 'on' : 'on done';
+  $('#meter').style.width = `${Math.min(100, left / (data.restTotal || data.rest) * 100)}%`;
   $('#clock').textContent = left ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : '休息結束';
   $('#skip').textContent = left ? '跳過' : '關閉';
   if (!left && !beeped) { beeped = true; beep(); keepAwake(false); }
@@ -237,6 +352,12 @@ function tick() {
 // ---- 操作 ----
 const actions = {
   start() { data.active = { id: uid(), start: Date.now(), sets: [] }; },
+  rest(id) { data.rest = Number(id); },
+  step(id) {
+    const [key, delta] = id.split(':');
+    const next = Math.max(0, (num(form[key]) || 0) + Number(delta));
+    form[key] = String(Math.round(next * 100) / 100);
+  },
   newEx() {
     const name = (prompt('動作名稱') || '').trim();
     if (!name) return;
@@ -295,11 +416,10 @@ document.addEventListener('click', async e => {
   save(); render();
 });
 document.addEventListener('input', e => {
-  if (e.target.id === 'w' || e.target.id === 'r') { form[e.target.id] = e.target.value; $('#add').disabled = !canAdd(); }
+  if (e.target.id === 'w' || e.target.id === 'r') { form[e.target.id] = e.target.value; $('#add').disabled = !canAdd(); if (e.target.id === 'w' && $('#bar')) $('#bar').innerHTML = barbell(num(form.w)); }
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'ex') { pick(e.target.value); render(); }
-  if (e.target.id === 'rest') { data.rest = Number(e.target.value); save(); }
   if (e.target.id === 'statEx') { stat.ex = e.target.value; render(); }
 });
 $('#file').addEventListener('change', async e => {
